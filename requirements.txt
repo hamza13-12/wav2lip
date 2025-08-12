@@ -1,0 +1,15 @@
+numpy
+opencv-python
+ffmpeg-python
+soundfile
+librosa
+scipy
+pyttsx3
+requests
+tqdm
+gTTS
+numba
+torch>=2.0.0 ; platform_system != "Windows"  # you will still install torch manually as per README
+torchvision ; platform_system != "Windows"
+torchaudio ; platform_system != "Windows"
+
