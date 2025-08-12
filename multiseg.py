@@ -33,7 +33,7 @@ def approx_words_for_seconds(seconds: float) -> int:
 
 def call_openai_chat(prompt: str, max_tokens: int = 800, retries: int = 3, timeout: int = 60) -> str:
     api_key = os.getenv("OPENAI_API_KEY")
-    print("This is api_key", api_key)
+    
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY not set. Set it or provide --text to skip LLM.")
     client = OpenAI(api_key=api_key, timeout=timeout)
@@ -49,7 +49,7 @@ def call_openai_chat(prompt: str, max_tokens: int = 800, retries: int = 3, timeo
                 temperature=0.8,
                 max_tokens=max_tokens,
             )
-            print("This is resp", resp)
+            
             return (resp.choices[0].message.content or "").strip()
         except Exception:
             if attempt == retries:
