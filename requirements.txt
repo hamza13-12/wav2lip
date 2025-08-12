@@ -9,6 +9,8 @@ requests
 tqdm
 gTTS
 numba
+python-dotenv
+openai>=1.30.0
 torch>=2.0.0 ; platform_system != "Windows"  # you will still install torch manually as per README
 torchvision ; platform_system != "Windows"
 torchaudio ; platform_system != "Windows"

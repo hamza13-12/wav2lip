@@ -7,6 +7,7 @@ This project generates a 30–45 s lip-synced video from a single still face ima
 - Automatic download of Wav2Lip code and checkpoints on first run.
 - Windows-friendly setup. CPU works; CUDA optional for speed.
 - Optional wrappers: `run.ps1`, `run.sh`, and `Makefile`.
+ - NEW: `multiseg.py` — generate multiple segments via LLM or provided text, TTS per segment, Wav2Lip per segment, cross-fade stitch with audio normalization.
 
 ---
 
@@ -54,6 +55,18 @@ pip install torch torchvision torchaudio --index-url https://download.pytorch.or
 
 ```powershell
 python main.py --image path\to\face.jpg --prompt "Your 30–45 second text goes here."
+### Multi-segment (LLM → TTS → W2L per chunk → crossfades → normalize)
+
+```powershell
+# Using OpenAI (set OPENAI_API_KEY), 3 segments ~12s, 1s cross-fade
+python multiseg.py --image path\to\face.jpg --topic "Short intro about X" --segments 3 --segment_len 12 --xfade 1.0
+
+# Or provide your own text (split into ~12s chunks automatically)
+python multiseg.py --image path\to\face.jpg --text "Your full script here..." --segments 3 --segment_len 12 --xfade 1.0
+```
+
+Outputs under `output/multi/`, final merged file at `output/multi/result_merged.mp4`.
+
 
 Change voice:
 

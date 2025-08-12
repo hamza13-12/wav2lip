@@ -8,10 +8,12 @@ __pycache__/
 build/
 .eggs/
 
+
 # Virtual env
 .venv/
 venv/
 ENV/
+.env
 
 # OS
 .DS_Store
